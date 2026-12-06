@@ -2,6 +2,15 @@
 if not game:IsLoaded() then game.Loaded:Wait() end
 local env=(getgenv and getgenv()) or _G
 if env.AutoStickBugStop then pcall(env.AutoStickBugStop) end
+-- Remove the obsolete Atlas-based AutoStickBug window and its connected engine.
+local oldAtlas=_G.atlas
+if typeof(oldAtlas)=="Instance" and oldAtlas:IsA("ScreenGui") then
+    local isOldStickBug=false
+    for _,obj in ipairs(oldAtlas:GetDescendants()) do
+        if obj:IsA("TextLabel") and obj.Text=="AutoStickBug" then isOldStickBug=true;break end
+    end
+    if isOldStickBug then pcall(function() oldAtlas:Destroy() end) end
+end
 local Players=game:GetService('Players')
 local RS=game:GetService('ReplicatedStorage')
 local Run=game:GetService('RunService')
@@ -197,7 +206,7 @@ end
 local gui=make('ScreenGui',{Name='AutoStickBug',ResetOnSpawn=false},(gethui and gethui()) or player.PlayerGui)
 local win=make('Frame',{Size=UDim2.fromOffset(360,480),Position=UDim2.new(0.5,-180,0.5,-240),BackgroundColor3=Color3.fromRGB(18,19,26),BorderSizePixel=0,Active=true},gui)
 make('UICorner',{CornerRadius=UDim.new(0,12)},win)
-local title=make('TextLabel',{Text='AutoStickBug',Font=Enum.Font.GothamBold,TextSize=16,TextColor3=Color3.new(1,1,1),BackgroundTransparency=1,Size=UDim2.new(1,-50,0,42)},win)
+local title=make('TextLabel',{Text='AutoStickBug · Standalone',Font=Enum.Font.GothamBold,TextSize=16,TextColor3=Color3.new(1,1,1),BackgroundTransparency=1,Size=UDim2.new(1,-50,0,42)},win)
 local close=make('TextButton',{Text='X',Size=UDim2.fromOffset(30,28),Position=UDim2.new(1,-36,0,7),BackgroundColor3=Color3.fromRGB(35,37,49),TextColor3=Color3.new(1,1,1),BorderSizePixel=0},win)
 local list=make('ScrollingFrame',{Position=UDim2.fromOffset(10,48),Size=UDim2.new(1,-20,1,-84),AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3},win)
 make('UIListLayout',{Padding=UDim.new(0,5),SortOrder=Enum.SortOrder.LayoutOrder},list)
